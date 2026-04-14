@@ -1,0 +1,21 @@
+.DS_Store
+
+# Ant build output
+build/
+dist/
+out/
+*.class
+
+# Local JavaFX SDK installation
+lib/javafx-sdk-21/
+
+# IDE and editor files
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/private/
+
+# Logs
+*.log
