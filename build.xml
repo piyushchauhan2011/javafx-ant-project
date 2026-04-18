@@ -16,6 +16,11 @@
                 <fileset dir="${lib.dir}" includes="*.jar" />
             </classpath>
         </javac>
+        <copy todir="${build.dir}">
+            <fileset dir="${src.dir}">
+                <exclude name="**/*.java" />
+            </fileset>
+        </copy>
     </target>
 
     <!-- Run -->
