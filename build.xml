@@ -3,13 +3,31 @@
     <!-- Paths -->
     <property name="src.dir" value="src" />
     <property name="build.dir" value="build" />
-    <property name="lib.dir" value="lib/javafx-sdk-21/lib" />
+    <property name="javafx.sdk.dir" value="lib/javafx-sdk-21" />
+    <property name="lib.dir" value="${javafx.sdk.dir}/lib" />
 
     <!-- Default Class -->
     <property name="main.class" value="com.example.Main" />
 
+    <available file="${lib.dir}/javafx.base.jar" property="javafx.sdk.present" />
+
+    <target name="check-javafx-sdk">
+        <fail unless="javafx.sdk.present">
+            JavaFX SDK jars were not found under ${lib.dir}.
+
+            Run one of these onboarding commands first:
+            ./scripts/download-javafx.sh
+            pwsh -File scripts/download-javafx.ps1
+
+            Then run:
+            ant run -Dmain.class=com.example.Main
+
+            See README.md for the full onboarding guide.
+        </fail>
+    </target>
+
     <!-- Compile -->
-    <target name="compile">
+    <target name="compile" depends="check-javafx-sdk">
         <mkdir dir="${build.dir}" />
         <javac srcdir="${src.dir}" destdir="${build.dir}" includeantruntime="false">
             <classpath>
@@ -37,6 +55,25 @@
             <jvmarg value="--add-modules" />
             <jvmarg value="javafx.controls,javafx.fxml" />
         </java>
+    </target>
+
+    <target name="examples">
+        <echo message="Available example entry points:" />
+        <echo message="  com.example.Main" />
+        <echo message="  com.example.ShapesAndMesh" />
+        <echo message="  com.example.SimpleSphere" />
+        <echo message="  com.example.Snowman" />
+        <echo message="  com.example.FontDemo" />
+        <echo message="  com.example.MapViewer" />
+        <echo message="  com.example.FahrenheitConverter" />
+        <echo message="Run with: ant run -Dmain.class=com.example.ClassName" />
+    </target>
+
+    <target name="setup-help">
+        <echo message="If the JavaFX SDK is missing, run one of:" />
+        <echo message="  ./scripts/download-javafx.sh" />
+        <echo message="  pwsh -File scripts/download-javafx.ps1" />
+        <echo message="Then run: ant run -Dmain.class=com.example.Main" />
     </target>
 
 </project>
