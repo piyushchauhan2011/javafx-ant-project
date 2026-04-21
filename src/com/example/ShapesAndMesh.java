@@ -52,11 +52,13 @@ public class ShapesAndMesh extends Application {
 
     private void hookupEvents() {
         view.drawModeComboBox.setOnAction(event -> {
+            @SuppressWarnings("unchecked")
             ComboBox<DrawMode> drawModeComboBox = (ComboBox<DrawMode>) event.getSource();
             model.setDrawMode(drawModeComboBox.getValue());
         });
 
         view.cullFaceComboBox.setOnAction(event -> {
+            @SuppressWarnings("unchecked")
             ComboBox<CullFace> cullFaceComboBox = (ComboBox<CullFace>) event.getSource();
             model.setCullFace(cullFaceComboBox.getValue());
         });
